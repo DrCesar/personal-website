@@ -1,74 +1,83 @@
+import Link from "next/link";
 import ListRow from "@/components/ListRow";
-import SocialIcon from "@/components/SocialIcon";
 import { formatShortDate } from "@/lib/date";
-import { EDUCATION, EXPERIENCE, type CvEntry } from "@/lib/cv";
 import { getPosts } from "@/lib/posts";
 import { PROJECTS } from "@/lib/projects";
 import { SITE } from "@/lib/site";
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({
+  title,
+  href,
+  children,
+}: {
+  title: string;
+  href?: string;
+  children: React.ReactNode;
+}) {
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="text-muted">{title}</h2>
+      <div className="flex items-baseline justify-between">
+        <h2 className="text-muted">{title}</h2>
+        {href && (
+          <Link
+            href={href}
+            className="text-sm text-muted transition-colors hover:text-foreground"
+          >
+            All →
+          </Link>
+        )}
+      </div>
       <ul className="flex flex-col">{children}</ul>
     </section>
   );
 }
 
-function CvSection({ title, entries }: { title: string; entries: CvEntry[] }) {
-  return (
-    <Section title={title}>
-      {entries.map((entry) => (
-        <ListRow
-          key={entry.detail}
-          title={entry.title}
-          description={entry.detail}
-          meta={entry.period}
-        />
-      ))}
-    </Section>
-  );
-}
-
 export default function HomePage() {
-  const posts = getPosts();
+  const recentPosts = getPosts().slice(0, 5);
 
   return (
-    <div className="flex flex-col gap-14">
-      <header className="flex flex-col gap-4">
-        <h1 className="font-medium text-foreground">{SITE.name}</h1>
-        <p>
+    <div className="flex flex-col gap-12">
+      <header className="flex max-w-[34rem] flex-col gap-3">
+        <div className="flex flex-col gap-0.5">
+          <h1 className="text-lg font-semibold tracking-tight text-foreground">
+            {SITE.name}
+          </h1>
+          <p className="text-muted">Software Engineer</p>
+        </div>
+
+        <p className="mt-4">
           I&apos;m a software engineer at Amazon in Vancouver, working on royalty calculation
-          systems for Amazon&apos;s digital businesses. Before that I built machine learning and
-          recommendation systems at PayPal and Tigo in Guatemala.
+          systems and agent-driven development tooling. Previously, I built machine learning and
+          recommendation systems at PayPal and Tigo.
         </p>
         <p>
-          Lately I spend most of my time on agent-driven development: building tools for AI coding
-          agents and helping teams adopt them. I write here about what I learn.
+          Lately I spend most of my time building tools for AI coding agents, helping teams adopt
+          them, and writing about what I learn.
         </p>
-        <ul className="flex items-center gap-4 pt-1">
+
+        <nav aria-label="Links" className="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-muted">
           {SITE.links.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={link.label}
-                title={link.label}
-                className="flex text-muted transition-colors hover:text-foreground"
-              >
-                <SocialIcon name={link.icon} />
-              </a>
-            </li>
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-foreground"
+            >
+              {link.label}
+            </a>
           ))}
-        </ul>
+          <Link href="/about" className="transition-colors hover:text-foreground">
+            About
+          </Link>
+        </nav>
       </header>
 
-      <Section title="Writing">
-        {posts.length === 0 ? (
+      <Section title="Writing" href="/writing">
+        {recentPosts.length === 0 ? (
           <li className="py-2 text-muted">Nothing published yet.</li>
         ) : (
-          posts.map((post) => (
+          recentPosts.map((post) => (
             <ListRow
               key={post.slug}
               href={`/writing/${post.slug}`}
@@ -90,9 +99,6 @@ export default function HomePage() {
           />
         ))}
       </Section>
-
-      <CvSection title="Experience" entries={EXPERIENCE} />
-      <CvSection title="Education" entries={EDUCATION} />
     </div>
   );
 }

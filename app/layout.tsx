@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import ThemeToggle from "@/components/ThemeToggle";
+import SiteNav from "@/components/SiteNav";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -21,8 +21,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="font-sans text-[15px] leading-relaxed antialiased">
-        <main className="relative mx-auto w-full max-w-[640px] px-6 py-16 sm:py-24">
-          <ThemeToggle className="absolute right-5 top-16 sm:top-24" />
+        <SiteNav />
+        <main className="relative mx-auto w-full max-w-[640px] px-6 py-10 sm:py-16 lg:py-24">
           {children}
           <footer className="mt-24 text-sm text-muted">
             Views are my own and don&apos;t represent my employer.
