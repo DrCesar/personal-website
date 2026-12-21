@@ -8,9 +8,9 @@ export interface TableData {
 
 export default function ComparisonTable({ caption, columns, rows }: TableData) {
   return (
-    <figure className="flex flex-col gap-3 lg:-mx-24">
+    <figure className="flex flex-col gap-3 lg:-mx-28 xl:-mx-36">
       <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
-        <table className="w-full min-w-[720px] border-collapse text-left">
+        <table className="w-full min-w-[780px] border-collapse text-left">
           <thead>
             <tr className="border-b border-border">
               {columns.map((col) => (

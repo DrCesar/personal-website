@@ -55,6 +55,19 @@ export default function PostPage({ params }: Props) {
                 </p>
               ))}
 
+              {section.code && (
+                <figure className="flex flex-col gap-2">
+                  <pre className="overflow-x-auto rounded bg-foreground/[0.06] p-4 font-mono text-sm leading-6">
+                    <code>{section.code.text}</code>
+                  </pre>
+                  {section.code.caption && (
+                    <figcaption className="text-sm text-muted">
+                      <RichText>{section.code.caption}</RichText>
+                    </figcaption>
+                  )}
+                </figure>
+              )}
+
               {section.bullets && (
                 <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-muted">
                   {section.bullets.map((item, idx) => (
