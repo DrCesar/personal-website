@@ -3,19 +3,22 @@ export interface Project {
   description: string;
   year: string;
   href?: string;
+  githubHref?: string;
 }
 
 export const PROJECTS: Project[] = [
   {
+    title: "jjharness: Custom built ClaudeCode",
+    description:
+      "A TUI agent harness written in Rust, bundling an iocraft frontend and ACP backend for OpenAI, Anthropic, Google, and OpenRouter.",
+    year: "2026",
+    href: "/projects/jjharness",
+    githubHref: "https://github.com/DrCesar/jjharness",
+  },
+  {
     title: "Agentic Sidebar",
     description:
       "A tmux and Zellij sidebar that shows which AI coding agent needs you right now and jumps you to it. Rust, used internally at Amazon.",
-    year: "2026",
-  },
-  {
-    title: "Agent-Driven Development Guide",
-    description:
-      "A playbook for letting coding agents build, run, and end-to-end test services locally in isolated dev stacks, instead of waiting on shared deploys.",
     year: "2026",
   },
   {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ListRow from "@/components/ListRow";
+import SocialIcon from "@/components/SocialIcon";
 import { formatShortDate } from "@/lib/date";
 import { getPosts } from "@/lib/posts";
 import { PROJECTS } from "@/lib/projects";
@@ -55,20 +56,40 @@ export default function HomePage() {
           them, and writing about what I learn.
         </p>
 
-        <nav aria-label="Links" className="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-muted">
+        <nav aria-label="Links" className="-ml-1.5 mt-1 flex items-center gap-1 text-muted">
           {SITE.links.map((link) => (
             <a
               key={link.href}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-foreground"
+              aria-label={link.label}
+              title={link.label}
+              className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
             >
-              {link.label}
+              <SocialIcon name={link.icon} size={17} />
             </a>
           ))}
-          <Link href="/about" className="transition-colors hover:text-foreground">
-            About
+          <Link
+            href="/about"
+            aria-label="About"
+            title="About"
+            className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
+          >
+            <svg
+              width={18}
+              height={18}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.75}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-3.3 3.6-5.5 8-5.5s8 2.2 8 5.5" />
+            </svg>
           </Link>
         </nav>
       </header>
@@ -88,11 +109,12 @@ export default function HomePage() {
         )}
       </Section>
 
-      <Section title="Projects">
+      <Section title="Projects" href="/projects">
         {PROJECTS.map((project) => (
           <ListRow
             key={project.title}
             href={project.href}
+            githubHref={project.githubHref}
             title={project.title}
             description={project.description}
             meta={project.year}

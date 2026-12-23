@@ -18,6 +18,11 @@
   color-scheme: dark;
 }
 
+html {
+  scroll-behavior: smooth;
+  background-color: rgb(var(--background));
+}
+
 body {
   color: rgb(var(--foreground));
   background-color: rgb(var(--background));

@@ -7,9 +7,15 @@ const PATHS = {
 
 export type SocialIconName = keyof typeof PATHS;
 
-export default function SocialIcon({ name }: { name: SocialIconName }) {
+export default function SocialIcon({
+  name,
+  size = 18,
+}: {
+  name: SocialIconName;
+  size?: number;
+}) {
   return (
-    <svg width={18} height={18} viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="currentColor" aria-hidden>
       <path d={PATHS[name]} />
     </svg>
   );
