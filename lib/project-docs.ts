@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { DiagramId } from "@/components/PostDiagram";
+import type { ScreenshotItem } from "@/components/ScreenshotCarousel";
 import { slugifyHeading } from "@/lib/posts";
 
 export interface ProjectSectionConfig {
@@ -28,6 +29,7 @@ export interface ProjectDocConfig {
   description?: string;
   year: string;
   repoUrl: string;
+  screenshots?: ScreenshotItem[];
   architecture?: ProjectArchitectureOverview;
   github: {
     owner: string;
@@ -92,11 +94,31 @@ export interface LoadedProjectDocs {
 export const PROJECT_DOCS_CONFIG: ProjectDocConfig[] = [
   {
     slug: "jjharness",
-    title: "jjharness: Custom built ClaudeCode",
+    title: "Custom-Built ClaudeCode: jjharness",
     tagline:
-      "A TUI agent harness with frontend and backend packages bundled into a single Rust binary. The frontend uses an iocraft TUI, and the backend controls the agent loop, tools, and permission policy. Frontend and backend communicate through ACP, and the backend supports any model provider including OpenAI, Anthropic, Google, and OpenRouter.",
+      "A terminal coding agent bundled into a single Rust binary. The iocraft TUI frontend and harness-core backend (agent loop, workspace tools, and permission policy) stay strictly decoupled over a typed, transport-agnostic protocol, with pluggable providers for Anthropic Claude, Google Gemini, OpenAI, OpenRouter, and local OpenAI-compatible models.",
     year: "2026",
-    repoUrl: "https://github.com/DrCesar/jjharness",
+    repoUrl: "https://github.com/josuejacobs/jjharness",
+    screenshots: [
+      {
+        src: "/images/projects/jjharness/jjharness-ss-ask-permission.png",
+        alt: "jjharness iocraft TUI showing an interactive bash tool approval banner with Allow once, Allow for session, and Deny actions",
+        label: "Tool approval",
+        caption:
+          "Interactive approval prompt in ask mode: harness-core pauses tool execution until the user approves once, allows for the session, or denies.",
+        width: 2030,
+        height: 1116,
+      },
+      {
+        src: "/images/projects/jjharness/jjharness-ss-response.png",
+        alt: "jjharness iocraft TUI showing completed bash tool output and the streamed assistant response summarizing the Rust workspace",
+        label: "Tool output & response",
+        caption:
+          "After approval, the tool card streams the command result with exit code and truncation, followed by the model's response and live token count.",
+        width: 2038,
+        height: 1116,
+      },
+    ],
     architecture: {
       diagramId: "jjharness-architecture",
       caption:
@@ -132,7 +154,7 @@ cargo run -p harness-cli -- \\
       },
     },
     github: {
-      owner: "DrCesar",
+      owner: "josuejacobs",
       repo: "jjharness",
       branch: "main",
       basePath: ".agents",

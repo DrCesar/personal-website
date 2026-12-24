@@ -6,6 +6,7 @@ import ListRow from "@/components/ListRow";
 import PostDiagram from "@/components/PostDiagram";
 import ReadingProgress from "@/components/ReadingProgress";
 import RichText from "@/components/RichText";
+import ScreenshotCarousel from "@/components/ScreenshotCarousel";
 import {
   getProjectDocConfig,
   loadProjectDocs,
@@ -83,6 +84,10 @@ export default async function ProjectShowcasePage({ params }: Props) {
             <p className="text-muted">{config.description}</p>
           )}
         </header>
+
+      {config.screenshots && config.screenshots.length > 0 && (
+        <ScreenshotCarousel items={config.screenshots} />
+      )}
 
       {config.architecture && (
         <section className="flex flex-col gap-5">

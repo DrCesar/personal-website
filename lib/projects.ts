@@ -8,12 +8,12 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
-    title: "jjharness: Custom built ClaudeCode",
+    title: "Custom-Built ClaudeCode: jjharness",
     description:
       "A TUI agent harness written in Rust, bundling an iocraft frontend and ACP backend for OpenAI, Anthropic, Google, and OpenRouter.",
     year: "2026",
     href: "/projects/jjharness",
-    githubHref: "https://github.com/DrCesar/jjharness",
+    githubHref: "https://github.com/josuejacobs/jjharness",
   },
   {
     title: "Agentic Sidebar",
